@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="สติ๊กเกอร์วันหมดอายุ" />
+  <title>ระบบสร้างสติ๊กเกอร์วันหมดอายุน้ำยา (PeriPage)</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Prompt", "Segoe UI", Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding-bottom: 44px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      margin-bottom: 14px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      background: #ccfbf1;
+      color: var(--primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    h1 {
+      font-size: 1.15rem;
+      margin: 0;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      margin-bottom: 14px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: #1e293b;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 11px 13px;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    input:disabled,
+    select:disabled {
+      background: #f1f5f9;
+      color: #475569;
+      cursor: not-allowed;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 540px) {
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .chip:active {
+      transform: scale(0.97);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .chip-days {
+      font-size: 0.78rem;
+      background: rgba(15, 23, 42, 0.08);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .chip.active .chip-days {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .btn-sm {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-sm:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-sm.primary-outline {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .quick-shelf-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .quick-pill {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .quick-pill:hover {
+      background: #e2e8f0;
+    }
+
+    .lock-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .lock-banner.show {
+      display: flex;
+    }
+
+    .day-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: 1.5px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .day-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .preview-box {
+      background: #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px dashed #94a3b8;
+      overflow-x: auto;
+    }
+
+    #stickerPreviewImg {
+      width: 100%;
+      max-width: 900px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+      background: #fff;
+      display: block;
+    }
+
+    .resolution-tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      color: #1e293b;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .preview-hint {
+      font-size: 0.82rem;
+      color: #475569;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .controls-section {
+      margin-bottom: 12px;
+    }
+
+    .controls-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .toggle-btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: #334155;
+      transition: all 0.12s;
+    }
+
+    .toggle-btn.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.9fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .action-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .action-grid .btn-primary {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-share {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 14px 14px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.22);
+    }
+
+    .btn-share:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: #1e293b;
+      color: #fff;
+      border: none;
+      padding: 14px 14px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    #toast.show {
+      opacity: 1;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 1000;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 16px;
+      padding: 18px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .modal-form-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+    }
+
+    .item-row.editing {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-edit {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-move {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-del {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      background: #fff;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Fullscreen Save Helper Modal */
+    .save-helper-modal {
+      max-width: 640px;
+      text-align: center;
+    }
+
+    .save-helper-img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      margin: 10px 0;
+      background: #fff;
+      -webkit-touch-callout: default;
+      user-select: auto;
+    }
+
+    .save-guide-box {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      color: #166534;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #stickerPreviewImg,
+      #stickerPreviewImg * {
+        visibility: visible;
+      }
+      #stickerPreviewImg {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 85mm;
+        height: auto;
+        box-shadow: none;
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast">✓ บันทึกเรียบร้อย</div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6" />
+            <path d="M10 9h4" />
+            <path d="M10 3v6l-4 11a1 1 0 0 0 .9 1.4h10.2a1 1 0 0 0 .9-1.4L14 9V3" />
+          </svg>
+        </div>
+        <div>
+          <h1>สติ๊กเกอร์วันหมดอายุน้ำยา</h1>
+          <p class="subtitle">เพิ่ม/แก้ไขรายการน้ำยา ผู้เปิด และอายุได้ • รองรับ iPad &amp; Samsung</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Step 1: ข้อมูลน้ำยาและผู้เปิด -->
+    <div class="card">
+      <div class="card-title">
+        <div><span class="step-badge">1</span>เลือกน้ำยาและผู้เปิดใช้</div>
+        <button type="button" class="btn-sm primary-outline" onclick="openReagentModal()">⚙️ เพิ่ม / แก้ไข / ลบ น้ำยา</button>
+      </div>
+
+      <label>เลือกน้ำยามาตรฐาน (กดเลือกเพื่อใส่อายุอัตโนมัติ):</label>
+      <div id="reagentChips" class="chip-list"></div>
+
+      <div class="form-group">
+        <label for="reagentName">ชื่อน้ำยาบนสติ๊กเกอร์ (พิมพ์แก้ไขได้ตลอด):</label>
+        <input type="text" id="reagentName" value="Hibisrub (แบ่ง)" placeholder="เช่น 70% Alcohol, Hibisrub (แบ่ง)" oninput="renderSticker()" />
+      </div>
+
+      <div class="form-group" style="margin-bottom: 0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+          <label style="margin:0;">ผู้เปิดใช้:</label>
+          <button type="button" class="btn-sm primary-outline" onclick="openStaffModal()">👤 เพิ่ม / แก้ไข / ลบ รายชื่อ</button>
+        </div>
+        <div id="staffChips" class="chip-list"></div>
+        <div class="row-2">
+          <div>
+            <input type="text" id="openedBy" value="อรพรรณ" placeholder="พิมพ์ชื่อผู้เปิดใช้" oninput="clearStaffActive(); renderSticker()" />
+          </div>
+          <div>
+            <select id="byPrefixSelect" onchange="renderSticker()">
+              <option value="ผู้เปิด: " selected>รูปแบบป้าย: ผู้เปิด: [ชื่อ]</option>
+              <option value="by ">รูปแบบป้าย: by [ชื่อ]</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: คำนวณวันหมดอายุ -->
+    <div class="card">
+      <div class="card-title">
+        <div><span class="step-badge">2</span>วันเปิดใช้ และ อายุหลังเปิดขวด</div>
+        <div id="expDayBadge" class="day-pill">
+          <span class="day-dot" id="expDayDot"></span>
+          <span id="expDayText">วันอังคาร</span>
+        </div>
+      </div>
+
+      <div id="lockBanner" class="lock-banner">
+        <span id="lockBannerText">🔒 ล็อคอายุตามมาตรฐานน้ำยา</span>
+        <button type="button" class="btn-sm" style="background:#fff; border-color:#f59e0b; color:#92400e;" onclick="unlockExpiry()">🔓 ปลดล็อคแก้ไข</button>
+      </div>
+
+      <div class="row-2 form-group">
+        <div>
+          <label for="openDate">วันเปิดใช้ (OPEN):</label>
+          <input type="date" id="openDate" onchange="calculateExpiry()" />
+        </div>
+        <div>
+          <label for="durationValue">อายุหลังเปิดขวด (ปรับเพิ่ม/ลดได้):</label>
+          <div style="display:grid; grid-template-columns: 1fr 1.2fr; gap:8px;">
+            <input type="number" id="durationValue" value="14" min="1" max="3650" oninput="calculateExpiry()" />
+            <select id="durationUnit" onchange="calculateExpiry()">
+              <option value="days" selected>วัน (Days)</option>
+              <option value="months">เดือน (Months)</option>
+              <option value="years">ปี (Years)</option>
+            </select>
+          </div>
+          <div class="quick-shelf-bar" id="quickShelfBar">
+            <button type="button" class="quick-pill" onclick="setQuickDuration(1, 'days')">1 วัน</button>
+            <button type="button" class="quick-pill" onclick="setQuickDuration(7, 'days')">7 วัน</button>
+            <button type="button" class="quick-pill" onclick="setQuickDuration(14, 'days')">14 วัน</button>
+            <button type="button" class="quick-pill" onclick="setQuickDuration(30, 'days')">30 วัน</button>
+            <button type="button" class="quick-pill" onclick="setQuickDuration(3, 'months')">3 เดือน</button>
+            <button type="button" class="quick-pill" onclick="setQuickDuration(6, 'months')">6 เดือน</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="expDate">วันหมดอายุ (EXP) — เลือกวันที่เองได้โดยตรงเมื่อปลดล็อค:</label>
+        <input type="date" id="expDate" onchange="onManualExpChange()" />
+      </div>
+    </div>
+
+    <!-- Step 3: Preview และ บันทึกรูป -->
+    <div class="card">
+      <div class="card-title">
+        <div><span class="step-badge">3</span>ตัวอย่างสติ๊กเกอร์จริง (Preview)</div>
+      </div>
+
+      <div class="controls-section">
+        <span class="controls-label">ขนาดตัวอักษรและตัวเลขในสติ๊กเกอร์ (ขยายแผ่นกว้างอัตโนมัติ):</span>
+        <div class="controls-bar">
+          <button type="button" id="btnFont600" class="toggle-btn active" onclick="setFontSize(600)">ขนาด 600</button>
+          <button type="button" id="btnFont800" class="toggle-btn" onclick="setFontSize(800)">ขนาด 800</button>
+        </div>
+
+        <span class="controls-label">รูปแบบปี พ.ศ. และโหมดสีพิมพ์:</span>
+        <div class="controls-bar" style="margin-bottom:0;">
+          <button type="button" id="btnYear2" class="toggle-btn active" onclick="setYearMode(2)">ปี 2 หลัก (69)</button>
+          <button type="button" id="btnYear4" class="toggle-btn" onclick="setYearMode(4)">ปี 4 หลัก (2569)</button>
+          <button type="button" id="btnBwMode" class="toggle-btn" onclick="toggleBwMode()">โหมดขาว-ดำ PeriPage</button>
+        </div>
+      </div>
+
+      <div class="preview-box">
+        <canvas id="stickerCanvas" width="1280" height="480" style="display:none;"></canvas>
+        <img id="stickerPreviewImg" alt="ตัวอย่างสติ๊กเกอร์วันหมดอายุ" />
+        <div id="canvasResTag" class="resolution-tag">ขนาดภาพ: 1280 × 480 px (ขนาดตัวอักษร 600 • คมชัด PeriPage)</div>
+        <div id="deviceHintText" class="preview-hint">
+          💡 <b>iPad / iPhone:</b> กด <b>"บันทึกรูป (PNG)"</b> แล้วเลือก <b>"บันทึกรูปภาพ"</b> | <b>Samsung / Android:</b> กดบันทึกไฟล์ลงเครื่องได้ทันที
+        </div>
+      </div>
+
+      <div class="action-grid">
+        <button type="button" class="btn-primary" onclick="saveStickerImage()">
+          ⬇️ บันทึกรูป (PNG)
+        </button>
+        <button type="button" class="btn-share" onclick="shareStickerImage()">
+          📤 แชร์ / ส่ง PeriPage
+        </button>
+        <button type="button" class="btn-secondary" onclick="window.print()">
+          🖨️ สั่งพิมพ์
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal จัดการรายการน้ำยา (เพิ่ม / แก้ไข / ลบ / คืนค่าเริ่มต้น) -->
+  <div id="reagentModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">⚙️ จัดการรายการน้ำยาและอายุหลังเปิด</h3>
+        <button type="button" class="btn-sm" onclick="closeModals()">✕ ปิด</button>
+      </div>
+
+      <div class="modal-form-box">
+        <div style="font-weight:800; font-size:0.9rem; margin-bottom:8px; color:var(--primary);" id="reagentFormHeading">
+          + เพิ่มรายการน้ำยาใหม่
+        </div>
+        <div class="form-group">
+          <label>ชื่อน้ำยา:</label>
+          <input type="text" id="newReagentName" placeholder="เช่น 70% Alcohol, Normal Saline, Hibisrub" />
+        </div>
+        <div class="row-2 form-group" style="margin-bottom:10px;">
+          <div>
+            <label>จำนวนอายุหลังเปิด:</label>
+            <input type="number" id="newReagentVal" value="30" min="1" max="3650" />
+          </div>
+          <div>
+            <label>หน่วย:</label>
+            <select id="newReagentUnit">
+              <option value="days">วัน</option>
+              <option value="months">เดือน</option>
+              <option value="years">ปี</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-primary" style="flex:1; padding:11px;" id="saveReagentBtn" onclick="saveReagentForm()">
+            + เพิ่มรายการน้ำยา
+          </button>
+          <button type="button" class="btn-sm" id="cancelEditReagentBtn" style="display:none;" onclick="resetReagentForm()">
+            ยกเลิกแก้ไข
+          </button>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span style="font-size:0.86rem; font-weight:800; color:#475569;">รายการน้ำยาทั้งหมด (<span id="reagentCount">0</span>)</span>
+        <button type="button" class="btn-reset" onclick="resetDefaultReagents()">↺ คืนค่าเริ่มต้น</button>
+      </div>
+      <div id="reagentManageList"></div>
+    </div>
+  </div>
+
+  <!-- Modal จัดการรายชื่อเจ้าหน้าที่ (เพิ่ม / แก้ไข / เรียงลำดับ / ลบ) -->
+  <div id="staffModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">👤 จัดการรายชื่อผู้เปิดใช้</h3>
+        <button type="button" class="btn-sm" onclick="closeModals()">✕ ปิด</button>
+      </div>
+
+      <div class="modal-form-box">
+        <div style="font-weight:800; font-size:0.9rem; margin-bottom:8px; color:var(--primary);" id="staffFormHeading">
+          + เพิ่มรายชื่อใหม่
+        </div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="newStaffName" placeholder="พิมพ์ชื่อเจ้าหน้าที่ เช่น อรพรรณ, พว. วิภา" />
+          <button type="button" class="btn-primary" style="white-space:nowrap; padding:11px 16px;" id="saveStaffBtn" onclick="saveStaffForm()">
+            + เพิ่ม
+          </button>
+          <button type="button" class="btn-sm" id="cancelEditStaffBtn" style="display:none;" onclick="resetStaffForm()">
+            ยกเลิก
+          </button>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span style="font-size:0.86rem; font-weight:800; color:#475569;">รายชื่อทั้งหมด (<span id="staffCount">0</span>)</span>
+        <button type="button" class="btn-reset" onclick="resetDefaultStaff()">↺ คืนค่าเริ่มต้น</button>
+      </div>
+      <div id="staffManageList"></div>
+    </div>
+  </div>
+
+  <!-- Modal ช่วยบันทึกรูปภาพ (สำรองสำหรับ iPad / Samsung / WebView) -->
+  <div id="saveHelperModal" class="modal-backdrop">
+    <div class="modal save-helper-modal">
+      <div class="modal-header">
+        <h3 class="modal-title">📲 บันทึกรูปสติ๊กเกอร์ลงเครื่อง</h3>
+        <button type="button" class="btn-sm" onclick="closeModals()">✕ ปิด</button>
+      </div>
+      <div id="saveGuideText" class="save-guide-box">
+        1. <b>แตะค้างที่รูปสติ๊กเกอร์ด้านล่าง</b> ประมาณ 1-2 วินาที<br />
+        2. เลือก <b>"บันทึกลงแอปรูปภาพ" (Save to Photos)</b> หรือ <b>"ดาวน์โหลดรูปภาพ"</b>
+      </div>
+      <img id="saveHelperImg" class="save-helper-img" alt="รูปสติ๊กเกอร์สำหรับบันทึก" />
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;">
+        <button type="button" class="btn-primary" onclick="triggerDirectDownload()">⬇️ ลองดาวน์โหลดไฟล์อีกครั้ง</button>
+        <button type="button" class="btn-secondary" onclick="closeModals()">เสร็จสิ้น</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // สีประจำวันทั้ง 7 วัน (อ้างอิงตามวันหมดอายุ EXP)
+    const DAY_STYLES = [
+      { name: "วันอาทิตย์", bg: "#dc2626", text: "#ffffff", accent: "#dc2626" }, // 0: อาทิตย์ - แดง
+      { name: "วันจันทร์",   bg: "#facc15", text: "#1e293b", accent: "#ca8a04" }, // 1: จันทร์ - เหลือง
+      { name: "วันอังคาร",  bg: "#ec4899", text: "#ffffff", accent: "#db2777" }, // 2: อังคาร - ชมพู
+      { name: "วันพุธ",     bg: "#16a34a", text: "#ffffff", accent: "#16a34a" }, // 3: พุธ - เขียว
+      { name: "วันพฤหัสบดี", bg: "#f97316", text: "#ffffff", accent: "#ea580c" }, // 4: พฤหัสบดี - ส้ม
+      { name: "วันศุกร์",   bg: "#2563eb", text: "#ffffff", accent: "#2563eb" }, // 5: ศุกร์ - ฟ้า/น้ำเงิน
+      { name: "วันเสาร์",   bg: "#7c3aed", text: "#ffffff", accent: "#7c3aed" }  // 6: เสาร์ - ม่วง
+    ];
+
+    const THAI_MONTHS = [
+      "ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.",
+      "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."
+    ];
+
+    const DEFAULT_REAGENTS = [
+      { name: "Hibisrub (แบ่ง)", val: 14, unit: "days" },
+      { name: "70% Alcohol", val: 30, unit: "days" },
+      { name: "Normal Saline (NSS)", val: 1, unit: "days" },
+      { name: "Povidone Iodine", val: 30, unit: "days" },
+      { name: "Chlorhexidine 2%", val: 30, unit: "days" }
+    ];
+
+    const DEFAULT_STAFF = ["อรพรรณ", "พว. วิภา", "พว. สุดา", "จนท. สมชาย"];
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return JSON.parse(JSON.stringify(fallback));
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : JSON.parse(JSON.stringify(fallback));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveStorage(key, data) {
+      try {
+        localStorage.setItem(key, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    let reagents = loadStorage("reagent_list_v3", DEFAULT_REAGENTS);
+    let staffList = loadStorage("staff_list_v3", DEFAULT_STAFF);
+    let activeReagentIndex = 0;
+    let editingReagentIndex = -1;
+    let editingStaffIndex = -1;
+    let isLocked = true;
+    let fontSizePt = 600;
+    let yearDigits = 2;
+    let bwMode = false;
+    let lastRenderedDataUrl = "";
+
+    // ตรวจสอบประเภทอุปกรณ์ (iPad/iOS vs Samsung/Android vs Desktop)
+    function detectDevicePlatform() {
+      const ua = navigator.userAgent || "";
+      const platform = navigator.platform || "";
+      const maxTouch = navigator.maxTouchPoints || 0;
+
+      const isIPadOS = platform === "MacIntel" && maxTouch > 1;
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || isIPadOS;
+      const isAndroid = /Android/i.test(ua);
+      const isSamsung = /SamsungBrowser|SM-|GT-|SAMSUNG/i.test(ua);
+
+      return { isIOS, isAndroid, isSamsung };
+    }
+
+    function init() {
+      const today = new Date();
+      document.getElementById("openDate").value = formatDateInput(today);
+
+      const dev = detectDevicePlatform();
+      const hintEl = document.getElementById("deviceHintText");
+      if (hintEl) {
+        if (dev.isIOS) {
+          hintEl.innerHTML =
+            '🍎 <b>ตรวจพบ iPad / iPhone:</b> กดปุ่ม <b>"บันทึกรูป (PNG)"</b> แล้วเลือก <b>"บันทึกรูปภาพ" (Save Image)</b> หรือแตะค้างที่รูปด้านบนเพื่อเซฟลงอัลบั้ม';
+        } else if (dev.isAndroid || dev.isSamsung) {
+          hintEl.innerHTML =
+            '📱 <b>ตรวจพบ Samsung / Android:</b> กด <b>"บันทึกรูป (PNG)"</b> เพื่อเซฟลงแกลเลอรีทันที หรือกด <b>"แชร์ / ส่ง PeriPage"</b> เพื่อเปิดในแอปพิมพ์';
+        }
+      }
+
+      renderReagentChips();
+      renderStaffChips();
+      if (reagents.length > 0) {
+        selectReagent(0);
+      } else {
+        unlockExpiry();
+        calculateExpiry();
+      }
+    }
+
+    function formatDateInput(d) {
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function parseDateInput(str) {
+      if (!str) return new Date();
+      const [y, m, d] = str.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatThaiDate(d) {
+      const day = d.getDate();
+      const month = THAI_MONTHS[d.getMonth()];
+      const beYear = d.getFullYear() + 543;
+      const yearStr = yearDigits === 2 ? String(beYear).slice(-2) : String(beYear);
+      return `${day} ${month} ${yearStr}`;
+    }
+
+    function unitLabel(val, unit) {
+      if (unit === "days") return `${val} วัน`;
+      if (unit === "months") return `${val} เดือน`;
+      return `${val} ปี`;
+    }
+
+    // ==========================================
+    // จัดการปุ่มเลือกน้ำยาและผู้เปิดใช้
+    // ==========================================
+    function renderReagentChips() {
+      const container = document.getElementById("reagentChips");
+      if (!container) return;
+      container.innerHTML = "";
+      reagents.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (idx === activeReagentIndex ? " active" : "");
+        btn.innerHTML = `<span>${item.name}</span><span class="chip-days">${unitLabel(item.val, item.unit)}</span>`;
+        btn.onclick = () => selectReagent(idx);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectReagent(idx) {
+      activeReagentIndex = idx;
+      const item = reagents[idx];
+      if (!item) return;
+
+      document.getElementById("reagentName").value = item.name;
+      document.getElementById("durationValue").value = item.val;
+      document.getElementById("durationUnit").value = item.unit;
+
+      isLocked = true;
+      document.getElementById("durationValue").disabled = true;
+      document.getElementById("durationUnit").disabled = true;
+      document.getElementById("expDate").disabled = true;
+
+      const banner = document.getElementById("lockBanner");
+      banner.classList.add("show");
+      document.getElementById("lockBannerText").textContent =
+        `🔒 ล็อควันหมดอายุอัตโนมัติ: ${item.name} (${unitLabel(item.val, item.unit)})`;
+
+      renderReagentChips();
+      calculateExpiry();
+    }
+
+    function unlockExpiry() {
+      isLocked = false;
+      activeReagentIndex = -1;
+      document.getElementById("durationValue").disabled = false;
+      document.getElementById("durationUnit").disabled = false;
+      document.getElementById("expDate").disabled = false;
+      document.getElementById("lockBanner").classList.remove("show");
+      renderReagentChips();
+    }
+
+    function setQuickDuration(val, unit) {
+      unlockExpiry();
+      document.getElementById("durationValue").value = val;
+      document.getElementById("durationUnit").value = unit;
+      calculateExpiry();
+    }
+
+    function renderStaffChips() {
+      const container = document.getElementById("staffChips");
+      if (!container) return;
+      const currentVal = document.getElementById("openedBy").value.trim();
+      container.innerHTML = "";
+      staffList.forEach((name) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (name === currentVal ? " active" : "");
+        btn.textContent = name;
+        btn.onclick = () => {
+          document.getElementById("openedBy").value = name;
+          renderStaffChips();
+          renderSticker();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function clearStaffActive() {
+      renderStaffChips();
+    }
+
+    // ==========================================
+    // คำนวณวันหมดอายุ & ตัวควบคุมการแสดงผล
+    // ==========================================
+    function calculateExpiry() {
+      const openDate = parseDateInput(document.getElementById("openDate").value);
+      const val = parseInt(document.getElementById("durationValue").value, 10) || 1;
+      const unit = document.getElementById("durationUnit").value;
+
+      const expDate = new Date(openDate.getTime());
+      if (unit === "days") {
+        expDate.setDate(expDate.getDate() + val);
+      } else if (unit === "months") {
+        expDate.setMonth(expDate.getMonth() + val);
+      } else if (unit === "years") {
+        expDate.setFullYear(expDate.getFullYear() + val);
+      }
+
+      document.getElementById("expDate").value = formatDateInput(expDate);
+      renderSticker();
+    }
+
+    function onManualExpChange() {
+      renderSticker();
+    }
+
+    function setFontSize(pt) {
+      fontSizePt = pt;
+      document.getElementById("btnFont600").classList.toggle("active", pt === 600);
+      document.getElementById("btnFont800").classList.toggle("active", pt === 800);
+      renderSticker();
+    }
+
+    function setYearMode(digits) {
+      yearDigits = digits;
+      document.getElementById("btnYear2").classList.toggle("active", digits === 2);
+      document.getElementById("btnYear4").classList.toggle("active", digits === 4);
+      renderSticker();
+    }
+
+    function toggleBwMode() {
+      bwMode = !bwMode;
+      document.getElementById("btnBwMode").classList.toggle("active", bwMode);
+      renderSticker();
+    }
+
+    // ==========================================
+    // วาดภาพสติ๊กเกอร์บน Canvas (รองรับทั้ง iPad, Samsung และ PeriPage 100%)
+    // ==========================================
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawStickerOnCanvas(canvas, scaleMultiplier) {
+      const ctx = canvas.getContext("2d");
+
+      // ใช้ความละเอียดที่คมชัดสำหรับหัวพิมพ์ PeriPage (304 DPI) และปลอดภัยภายใต้ขีดจำกัดของ iOS Safari & แอป PeriPage
+      // พร้อมคงสัดส่วนตัวอักษรขนาดใหญ่พิเศษ 600 และ 800 เต็มความกว้างสติ๊กเกอร์เหมือนเดิม
+      const sizeConfigMap = {
+        600: {
+          W: 1280,
+          H: 480,
+          header: 71,
+          midName: 70,
+          midBadge: 63,
+          badgeH: 88,
+          date: 84,
+          headerH: 107,
+          midGap: 65,
+          pad: 18
+        },
+        800: {
+          W: 1440,
+          H: 540,
+          header: 82,
+          midName: 80,
+          midBadge: 72,
+          badgeH: 100,
+          date: 96,
+          headerH: 122,
+          midGap: 74,
+          pad: 20
+        }
+      };
+
+      const baseCfg = sizeConfigMap[fontSizePt] || sizeConfigMap[600];
+      const m = scaleMultiplier || 1;
+      const cfg = {
+        W: Math.round(baseCfg.W * m),
+        H: Math.round(baseCfg.H * m),
+        header: Math.round(baseCfg.header * m),
+        midName: Math.round(baseCfg.midName * m),
+        midBadge: Math.round(baseCfg.midBadge * m),
+        badgeH: Math.round(baseCfg.badgeH * m),
+        date: Math.round(baseCfg.date * m),
+        headerH: Math.round(baseCfg.headerH * m),
+        midGap: Math.round(baseCfg.midGap * m),
+        pad: Math.round(baseCfg.pad * m)
+      };
+
+      const W = cfg.W;
+      const H = cfg.H;
+      canvas.width = W;
+      canvas.height = H;
+
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+
+      const resTag = document.getElementById("canvasResTag");
+      if (resTag) {
+        resTag.textContent = `ขนาดภาพ: ${W} × ${H} px (ขนาดตัวอักษร ${fontSizePt} • คมชัด PeriPage)`;
+      }
+
+      const reagentName = document.getElementById("reagentName").value.trim() || "ชื่อน้ำยา";
+      const openedBy = document.getElementById("openedBy").value.trim() || "-";
+      const byPrefix = document.getElementById("byPrefixSelect").value;
+      const openDate = parseDateInput(document.getElementById("openDate").value);
+      const expDate = parseDateInput(document.getElementById("expDate").value);
+
+      const dayInfo = DAY_STYLES[expDate.getDay()];
+
+      // อัปเดต Badge บนหน้าฟอร์ม
+      const badge = document.getElementById("expDayBadge");
+      const dot = document.getElementById("expDayDot");
+      const badgeText = document.getElementById("expDayText");
+      badge.style.background = dayInfo.bg;
+      badge.style.color = dayInfo.text;
+      dot.style.background = dayInfo.text;
+      badgeText.textContent = dayInfo.name;
+
+      // พื้นหลังสติ๊กเกอร์สีขาวล้วน
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, W, H);
+
+      const pad = cfg.pad;
+      const innerW = W - pad * 2;
+      const scaleRatio = (W / 1280);
+
+      // กรอบนอกของสติ๊กเกอร์
+      roundRect(
+        ctx,
+        Math.round(3 * scaleRatio),
+        Math.round(3 * scaleRatio),
+        W - Math.round(6 * scaleRatio),
+        H - Math.round(6 * scaleRatio),
+        Math.round(18 * scaleRatio)
+      );
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.lineWidth = Math.max(2, Math.round(3 * scaleRatio));
+      ctx.strokeStyle = bwMode ? "#000000" : "#cbd5e1";
+      ctx.stroke();
+
+      // 1. แถบสีด้านบน (แสดงวันหมดอายุ)
+      const headerH = cfg.headerH;
+      roundRect(ctx, pad, pad, innerW, headerH, Math.round(14 * scaleRatio));
+      ctx.fillStyle = bwMode ? "#000000" : dayInfo.bg;
+      ctx.fill();
+
+      const headerTextColor = bwMode ? "#ffffff" : dayInfo.text;
+
+      // ไอคอนสามเหลี่ยมเตือนด้านซ้าย
+      const iconSize = Math.round(headerH * 0.62);
+      const iconX = pad + Math.round(headerH * 0.24);
+      const iconY = pad + (headerH - iconSize) / 2;
+      roundRect(ctx, iconX, iconY, iconSize, iconSize, Math.round(iconSize * 0.22));
+      ctx.fillStyle = bwMode ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.28)";
+      ctx.fill();
+
+      ctx.strokeStyle = headerTextColor;
+      ctx.lineWidth = Math.max(3, Math.round(iconSize * 0.08));
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(iconX + iconSize / 2, iconY + iconSize * 0.18);
+      ctx.lineTo(iconX + iconSize * 0.84, iconY + iconSize * 0.82);
+      ctx.lineTo(iconX + iconSize * 0.16, iconY + iconSize * 0.82);
+      ctx.closePath();
+      ctx.stroke();
+
+      ctx.fillStyle = headerTextColor;
+      ctx.font = `900 ${Math.round(iconSize * 0.46)}px sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("!", iconX + iconSize / 2, iconY + iconSize * 0.56);
+
+      // ข้อความ "วันหมดอายุ" ชิดซ้าย และชื่อวัน ชิดขวา
+      ctx.fillStyle = headerTextColor;
+      ctx.font = `800 ${cfg.header}px -apple-system, BlinkMacSystemFont, "Sarabun", sans-serif`;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("วันหมดอายุ", iconX + iconSize + Math.round(headerH * 0.22), pad + headerH / 2 + Math.round(2 * scaleRatio));
+
+      ctx.textAlign = "right";
+      ctx.fillText(dayInfo.name, pad + innerW - Math.round(headerH * 0.24), pad + headerH / 2 + Math.round(2 * scaleRatio));
+
+      // 2. แถวกลาง: ชื่อน้ำยา (ซ้าย) + ป้ายผู้เปิด (ขวา) ในบรรทัดเดียวกัน
+      const midY = pad + headerH + cfg.midGap;
+      const badgeLabel = `${byPrefix}${openedBy}`;
+      const badgePadX = Math.round(cfg.midBadge * 0.48);
+
+      let badgeFont = cfg.midBadge;
+      ctx.font = `700 ${badgeFont}px -apple-system, BlinkMacSystemFont, "Sarabun", sans-serif`;
+      let badgeTextW = ctx.measureText(badgeLabel).width;
+      const maxBadgeW = innerW * 0.47;
+      const minMidFont = Math.max(18, Math.round(34 * scaleRatio));
+      while (badgeTextW + badgePadX * 2 > maxBadgeW && badgeFont > minMidFont) {
+        badgeFont -= 1;
+        ctx.font = `700 ${badgeFont}px -apple-system, BlinkMacSystemFont, "Sarabun", sans-serif`;
+        badgeTextW = ctx.measureText(badgeLabel).width;
+      }
+
+      const badgeBoxW = badgeTextW + badgePadX * 2;
+      const badgeBoxH = cfg.badgeH;
+      const badgeBoxX = pad + innerW - badgeBoxW - Math.round(4 * scaleRatio);
+      const badgeBoxY = midY - badgeBoxH / 2;
+
+      roundRect(ctx, badgeBoxX, badgeBoxY, badgeBoxW, badgeBoxH, Math.round(12 * scaleRatio));
+      ctx.fillStyle = bwMode ? "#ffffff" : "#f8fafc";
+      ctx.fill();
+      ctx.lineWidth = Math.max(2, Math.round(2.5 * scaleRatio));
+      ctx.strokeStyle = bwMode ? "#000000" : "#94a3b8";
+      ctx.stroke();
+
+      ctx.fillStyle = bwMode ? "#000000" : "#0f172a";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(badgeLabel, badgeBoxX + badgeBoxW / 2, midY + Math.round(2 * scaleRatio));
+
+      const maxNameW = badgeBoxX - (pad + Math.round(10 * scaleRatio)) - Math.round(16 * scaleRatio);
+      let nameFont = cfg.midName;
+      ctx.font = `800 ${nameFont}px -apple-system, BlinkMacSystemFont, "Sarabun", sans-serif`;
+      while (ctx.measureText(reagentName).width > maxNameW && nameFont > minMidFont) {
+        nameFont -= 1;
+        ctx.font = `800 ${nameFont}px -apple-system, BlinkMacSystemFont, "Sarabun", sans-serif`;
+      }
+
+      ctx.fillStyle = "#000000";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(reagentName, pad + Math.round(8 * scaleRatio), midY + Math.round(2 * scaleRatio));
+
+      // 3. กรอบวันที่ด้านล่าง 2 แถว (เปิด: และ หมดอายุ:)
+      const boxTop = midY + (badgeBoxH / 2) + Math.round(pad * 0.72);
+      const boxH = H - boxTop - pad;
+      roundRect(ctx, pad, boxTop, innerW, boxH, Math.round(14 * scaleRatio));
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.lineWidth = Math.max(2, Math.round(2.5 * scaleRatio));
+      ctx.strokeStyle = bwMode ? "#000000" : "#cbd5e1";
+      ctx.stroke();
+
+      const splitY = boxTop + boxH / 2;
+      ctx.beginPath();
+      ctx.moveTo(pad, splitY);
+      ctx.lineTo(pad + innerW, splitY);
+      ctx.lineWidth = Math.max(2, Math.round(2 * scaleRatio));
+      ctx.strokeStyle = bwMode ? "#000000" : "#e2e8f0";
+      ctx.stroke();
+
+      const row1Y = boxTop + boxH * 0.26;
+      const row2Y = boxTop + boxH * 0.75;
+      const dateSidePad = Math.round(pad * 1.35);
+
+      const openDateStr = formatThaiDate(openDate);
+      const expDateStr = formatThaiDate(expDate);
+      let dateFont = cfg.date;
+      ctx.font = `800 ${dateFont}px -apple-system, BlinkMacSystemFont, "Sarabun", sans-serif`;
+      const maxRowWidth = innerW - dateSidePad * 2;
+      const minDateGap = Math.round(24 * scaleRatio);
+      const minDateFont = Math.max(22, Math.round(52 * scaleRatio));
+      while (
+        (ctx.measureText("เปิด:").width + ctx.measureText(openDateStr).width + minDateGap > maxRowWidth ||
+         ctx.measureText("หมดอายุ:").width + ctx.measureText(expDateStr).width + minDateGap > maxRowWidth) &&
+        dateFont > minDateFont
+      ) {
+        dateFont -= 1;
+        ctx.font = `800 ${dateFont}px -apple-system, BlinkMacSystemFont, "Sarabun", sans-serif`;
+      }
+
+      ctx.font = `800 ${dateFont}px -apple-system, BlinkMacSystemFont, "Sarabun", sans-serif`;
+      ctx.fillStyle = "#0f172a";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("เปิด:", pad + dateSidePad, row1Y);
+
+      ctx.textAlign = "right";
+      ctx.fillText(openDateStr, pad + innerW - dateSidePad, row1Y);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.textAlign = "left";
+      ctx.fillText("หมดอายุ:", pad + dateSidePad, row2Y);
+
+      ctx.fillStyle = bwMode ? "#000000" : dayInfo.accent;
+      ctx.textAlign = "right";
+      ctx.fillText(expDateStr, pad + innerW - dateSidePad, row2Y);
+
+      ctx.restore();
+    }
+
+    function renderSticker() {
+      const canvas = document.getElementById("stickerCanvas");
+      const scalesToTry = [1, 0.75, 0.5];
+      let dataUrl = "";
+
+      for (let i = 0; i < scalesToTry.length; i++) {
+        try {
+          drawStickerOnCanvas(canvas, scalesToTry[i]);
+          dataUrl = canvas.toDataURL("image/png");
+          if (dataUrl && dataUrl.length > 500 && dataUrl !== "data:,") {
+            break;
+          }
+        } catch (err) {}
+      }
+
+      if (dataUrl && dataUrl.length > 500) {
+        lastRenderedDataUrl = dataUrl;
+        document.getElementById("stickerPreviewImg").src = dataUrl;
+      }
+    }
+
+    // ==========================================
+    // บันทึกรูปภาพและแชร์ (รองรับ iPad และ Samsung)
+    // ==========================================
+    function getSafeStickerBlob() {
+      renderSticker();
+      return new Promise((resolve) => {
+        const canvas = document.getElementById("stickerCanvas");
+        if (canvas.toBlob) {
+          canvas.toBlob((blob) => {
+            if (blob && blob.size > 500) {
+              resolve(blob);
+            } else {
+              resolve(dataUrlToBlob(lastRenderedDataUrl));
+            }
+          }, "image/png");
+        } else {
+          resolve(dataUrlToBlob(lastRenderedDataUrl));
+        }
+      });
+    }
+
+    function dataUrlToBlob(dataUrl) {
+      if (!dataUrl || !dataUrl.includes(",")) return null;
+      const parts = dataUrl.split(",");
+      const mimeMatch = parts[0].match(/:(.*?);/);
+      const mime = mimeMatch ? mimeMatch[1] : "image/png";
+      const binary = atob(parts[1]);
+      const len = binary.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return new Blob([bytes], { type: mime });
+    }
+
+    function getStickerFileName() {
+      const reagentName = (document.getElementById("reagentName").value.trim() || "sticker")
+        .replace(/[^a-zA-Z0-9ก-๙_-]/g, "_");
+      return `EXP_${reagentName}_size${fontSizePt}.png`;
+    }
+
+    async function triggerDirectDownload() {
+      const blob = await getSafeStickerBlob();
+      const fileName = getStickerFileName();
+      if (!blob) {
+        openSaveHelperModal();
+        return;
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.style.display = "none";
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 3000);
+    }
+
+    function openSaveHelperModal() {
+      const dev = detectDevicePlatform();
+      const guideEl = document.getElementById("saveGuideText");
+      if (dev.isIOS) {
+        guideEl.innerHTML =
+          '🍎 <b>วิธีบันทึกลง iPad / iPhone:</b><br />1. <b>แตะค้างที่รูปสติ๊กเกอร์ด้านล่าง</b> 1-2 วินาที<br />2. เลือก <b>"บันทึกลงแอปรูปภาพ" (Save to Photos)</b>';
+      } else {
+        guideEl.innerHTML =
+          '📱 <b>วิธีบันทึกลง Samsung / Android:</b><br />1. <b>แตะค้างที่รูปสติ๊กเกอร์ด้านล่าง</b> 1-2 วินาที<br />2. เลือก <b>"ดาวน์โหลดรูปภาพ" (Download image)</b> เพื่อเซฟลงแกลเลอรี';
+      }
+      document.getElementById("saveHelperImg").src = lastRenderedDataUrl;
+      document.getElementById("saveHelperModal").classList.add("open");
+    }
+
+    async function saveStickerImage() {
+      const dev = detectDevicePlatform();
+      const blob = await getSafeStickerBlob();
+      const fileName = getStickerFileName();
+
+      if (!blob) {
+        openSaveHelperModal();
+        return;
+      }
+
+      if (dev.isIOS) {
+        const file = new File([blob], fileName, { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: "สติ๊กเกอร์วันหมดอายุน้ำยา"
+            });
+            showToast("เลือก 'บันทึกรูปภาพ' เพื่อเซฟลงอัลบั้มรูป");
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        openSaveHelperModal();
+        return;
+      }
+
+      await triggerDirectDownload();
+      if (dev.isAndroid || dev.isSamsung) {
+        showToast("บันทึกรูปลงเครื่องแล้ว (ดูในแกลเลอรี / Downloads)");
+      } else {
+        showToast("ดาวน์โหลดรูปสติ๊กเกอร์ PNG เรียบร้อยแล้ว");
+      }
+    }
+
+    async function shareStickerImage() {
+      const blob = await getSafeStickerBlob();
+      const fileName = getStickerFileName();
+      if (!blob) {
+        openSaveHelperModal();
+        return;
+      }
+
+      const file = new File([blob], fileName, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: "สติ๊กเกอร์วันหมดอายุน้ำยา"
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      openSaveHelperModal();
+    }
+
+    // ==========================================
+    // Modal จัดการรายการน้ำยา (เพิ่ม / แก้ไข / ลบ / คืนค่า)
+    // ==========================================
+    function openReagentModal() {
+      resetReagentForm();
+      renderReagentManageList();
+      document.getElementById("reagentModal").classList.add("open");
+    }
+
+    function renderReagentManageList() {
+      const list = document.getElementById("reagentManageList");
+      document.getElementById("reagentCount").textContent = reagents.length;
+      list.innerHTML = "";
+
+      reagents.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "item-row" + (idx === editingReagentIndex ? " editing" : "");
+        row.innerHTML = `
+          <div style="min-width:0; flex:1;">
+            <strong style="word-break:break-word;">${item.name}</strong>
+            <div style="font-size:0.84rem; color:#0f766e; font-weight:700;">อายุหลังเปิด: ${unitLabel(item.val, item.unit)}</div>
+          </div>
+          <div class="item-actions">
+            <button type="button" class="btn-edit" onclick="startEditReagent(${idx})">✏️ แก้ไข</button>
+            <button type="button" class="btn-del" onclick="deleteReagent(${idx})">ลบ</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function startEditReagent(idx) {
+      const item = reagents[idx];
+      if (!item) return;
+      editingReagentIndex = idx;
+      document.getElementById("reagentFormHeading").textContent = `✏️ แก้ไขรายการ: ${item.name}`;
+      document.getElementById("newReagentName").value = item.name;
+      document.getElementById("newReagentVal").value = item.val;
+      document.getElementById("newReagentUnit").value = item.unit;
+      document.getElementById("saveReagentBtn").textContent = "✓ บันทึกการแก้ไข";
+      document.getElementById("cancelEditReagentBtn").style.display = "inline-flex";
+      renderReagentManageList();
+    }
+
+    function resetReagentForm() {
+      editingReagentIndex = -1;
+      document.getElementById("reagentFormHeading").textContent = "+ เพิ่มรายการน้ำยาใหม่";
+      document.getElementById("newReagentName").value = "";
+      document.getElementById("newReagentVal").value = "30";
+      document.getElementById("newReagentUnit").value = "days";
+      document.getElementById("saveReagentBtn").textContent = "+ เพิ่มรายการน้ำยา";
+      document.getElementById("cancelEditReagentBtn").style.display = "none";
+      renderReagentManageList();
+    }
+
+    function saveReagentForm() {
+      const name = document.getElementById("newReagentName").value.trim();
+      const val = parseInt(document.getElementById("newReagentVal").value, 10) || 1;
+      const unit = document.getElementById("newReagentUnit").value;
+      if (!name) {
+        showToast("กรุณาพิมพ์ชื่อน้ำยาก่อนบันทึก");
+        return;
+      }
+
+      if (editingReagentIndex >= 0) {
+        const updatedIdx = editingReagentIndex;
+        reagents[updatedIdx] = { name, val, unit };
+        saveStorage("reagent_list_v3", reagents);
+        resetReagentForm();
+        renderReagentChips();
+        if (activeReagentIndex === updatedIdx) {
+          selectReagent(updatedIdx);
+        }
+        showToast(`บันทึกการแก้ไข "${name}" เรียบร้อย`);
+      } else {
+        reagents.push({ name, val, unit });
+        saveStorage("reagent_list_v3", reagents);
+        resetReagentForm();
+        renderReagentChips();
+        selectReagent(reagents.length - 1);
+        showToast(`เพิ่มรายการ "${name}" เรียบร้อย`);
+      }
+    }
+
+    function deleteReagent(idx) {
+      const removed = reagents[idx];
+      reagents.splice(idx, 1);
+      saveStorage("reagent_list_v3", reagents);
+      if (editingReagentIndex === idx) {
+        resetReagentForm();
+      } else if (editingReagentIndex > idx) {
+        editingReagentIndex -= 1;
+      }
+
+      if (activeReagentIndex === idx) {
+        activeReagentIndex = -1;
+        unlockExpiry();
+      } else if (activeReagentIndex > idx) {
+        activeReagentIndex -= 1;
+      }
+
+      renderReagentManageList();
+      renderReagentChips();
+      if (removed) showToast(`ลบรายการ "${removed.name}" แล้ว`);
+    }
+
+    function resetDefaultReagents() {
+      reagents = JSON.parse(JSON.stringify(DEFAULT_REAGENTS));
+      saveStorage("reagent_list_v3", reagents);
+      resetReagentForm();
+      renderReagentChips();
+      selectReagent(0);
+      showToast("คืนค่ารายการน้ำยาเริ่มต้นเรียบร้อย");
+    }
+
+    // ==========================================
+    // Modal จัดการรายชื่อผู้เปิดใช้ (เพิ่ม / แก้ไข / เรียงลำดับ / ลบ)
+    // ==========================================
+    function openStaffModal() {
+      resetStaffForm();
+      renderStaffManageList();
+      document.getElementById("staffModal").classList.add("open");
+    }
+
+    function renderStaffManageList() {
+      const list = document.getElementById("staffManageList");
+      document.getElementById("staffCount").textContent = staffList.length;
+      list.innerHTML = "";
+
+      staffList.forEach((name, idx) => {
+        const row = document.createElement("div");
+        row.className = "item-row" + (idx === editingStaffIndex ? " editing" : "");
+        row.innerHTML = `
+          <strong style="word-break:break-word; flex:1;">${name}</strong>
+          <div class="item-actions">
+            ${idx > 0 ? `<button type="button" class="btn-move" onclick="moveStaff(${idx}, -1)" title="เลื่อนขึ้น">↑</button>` : ""}
+            ${idx < staffList.length - 1 ? `<button type="button" class="btn-move" onclick="moveStaff(${idx}, 1)" title="เลื่อนลง">↓</button>` : ""}
+            <button type="button" class="btn-edit" onclick="startEditStaff(${idx})">✏️ แก้ไข</button>
+            <button type="button" class="btn-del" onclick="deleteStaff(${idx})">ลบ</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function startEditStaff(idx) {
+      const name = staffList[idx];
+      if (!name) return;
+      editingStaffIndex = idx;
+      document.getElementById("staffFormHeading").textContent = `✏️ แก้ไขชื่อ: ${name}`;
+      document.getElementById("newStaffName").value = name;
+      document.getElementById("saveStaffBtn").textContent = "✓ บันทึก";
+      document.getElementById("cancelEditStaffBtn").style.display = "inline-flex";
+      renderStaffManageList();
+    }
+
+    function resetStaffForm() {
+      editingStaffIndex = -1;
+      document.getElementById("staffFormHeading").textContent = "+ เพิ่มรายชื่อใหม่";
+      document.getElementById("newStaffName").value = "";
+      document.getElementById("saveStaffBtn").textContent = "+ เพิ่ม";
+      document.getElementById("cancelEditStaffBtn").style.display = "none";
+      renderStaffManageList();
+    }
+
+    function saveStaffForm() {
+      const name = document.getElementById("newStaffName").value.trim();
+      if (!name) {
+        showToast("กรุณาพิมพ์ชื่อผู้เปิดใช้ก่อนบันทึก");
+        return;
+      }
+
+      if (editingStaffIndex >= 0) {
+        const oldName = staffList[editingStaffIndex];
+        staffList[editingStaffIndex] = name;
+        saveStorage("staff_list_v3", staffList);
+        if (document.getElementById("openedBy").value.trim() === oldName) {
+          document.getElementById("openedBy").value = name;
+        }
+        resetStaffForm();
+        renderStaffChips();
+        renderSticker();
+        showToast(`แก้ไขชื่อเป็น "${name}" เรียบร้อย`);
+      } else {
+        if (!staffList.includes(name)) {
+          staffList.push(name);
+          saveStorage("staff_list_v3", staffList);
+        }
+        document.getElementById("openedBy").value = name;
+        resetStaffForm();
+        renderStaffChips();
+        renderSticker();
+        showToast(`เพิ่มชื่อ "${name}" เรียบร้อย`);
+      }
+    }
+
+    function moveStaff(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= staffList.length) return;
+      const temp = staffList[idx];
+      staffList[idx] = staffList[target];
+      staffList[target] = temp;
+      saveStorage("staff_list_v3", staffList);
+      renderStaffManageList();
+      renderStaffChips();
+    }
+
+    function deleteStaff(idx) {
+      const removed = staffList[idx];
+      staffList.splice(idx, 1);
+      saveStorage("staff_list_v3", staffList);
+      if (editingStaffIndex === idx) {
+        resetStaffForm();
+      } else if (editingStaffIndex > idx) {
+        editingStaffIndex -= 1;
+      }
+      renderStaffManageList();
+      renderStaffChips();
+      if (removed) showToast(`ลบรายชื่อ "${removed}" แล้ว`);
+    }
+
+    function resetDefaultStaff() {
+      staffList = JSON.parse(JSON.stringify(DEFAULT_STAFF));
+      saveStorage("staff_list_v3", staffList);
+      resetStaffForm();
+      renderStaffChips();
+      showToast("คืนค่ารายชื่อผู้เปิดเริ่มต้นเรียบร้อย");
+    }
+
+    function closeModals() {
+      document.getElementById("reagentModal").classList.remove("open");
+      document.getElementById("staffModal").classList.remove("open");
+      document.getElementById("saveHelperModal").classList.remove("open");
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = "✓ " + msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
